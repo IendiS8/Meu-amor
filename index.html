@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nosso Amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      color: red;
+      margin-top: 20px;
+    }
+    p {
+      width: 80%;
+      margin: 20px auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    #contador {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 20px auto;
+    }
+    .bloco {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      min-width: 100px;
+    }
+    .bloco span {
+      display: block;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    /* Carrossel */
+    .carousel {
+      position: relative;
+      max-width: 80%;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slides img {
+      width: 100%;
+      border-radius: 15px;
+    }
+    .nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+    .nav button {
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 50%;
+    }
+    /* Corações */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 20px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Meu Amor ❤️</h1>
+  <div id="contador"></div>
+
+  <p>
+  Desde o dia 08 de fevereiro de 2025, minha vida ganhou um novo sentido. O tempo que passamos juntos não se mede em números, mas sim em sorrisos, abraços, olhares e lembranças que ficam para sempre no coração.
+  <br><br>
+  Cada segundo ao seu lado é uma prova de que o amor é real e que nós dois fomos feitos para caminhar juntos. Que este contador não mostre apenas dias e horas, mas também todo o carinho, cumplicidade e felicidade que compartilhamos.
+  <br><br>
+  E que, a cada novo mês, a cada novo ano, nossa história continue sendo escrita com amor, respeito e muita alegria. Você é meu maior presente, meu refúgio e meu futuro. Te amo infinitamente! ❤️
+  </p>
+
+  <!-- Carrossel -->
+  <div class="carousel">
+    <div class="slides" id="slides">
+      
+    </div>
+    <div class="nav">
+      <button onclick="moveSlide(-1)">❮</button>
+      <button onclick="moveSlide(1)">❯</button>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio autoplay loop>
+    <source src="https://www.dropbox.com/scl/fi/0s4q1m3f0dsm7c4n/Dizeres-Lourena-Sant-Rap-Box.mp3?rlkey=dizexemplo&dl=1" type="audio/mp3">
+  </audio>
+
+  <script>
+    // Contador
+    function atualizarContador() {
+      const inicio = new Date("Feb 8, 2025 00:00:00").getTime();
+      const agora = new Date().getTime();
+      const diff = agora - inicio;
+
+      const anos = Math.floor(diff / (1000*60*60*24*365));
+      const meses = Math.floor(diff / (1000*60*60*24*30)) % 12;
+      const dias = Math.floor(diff / (1000*60*60*24)) % 30;
+      const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const segundos = Math.floor((diff % (1000*60)) / 1000);
+
+      document.getElementById("contador").innerHTML = `
+        <div class='bloco'><span>${anos}</span> anos</div>
+        <div class='bloco'><span>${meses}</span> meses</div>
+        <div class='bloco'><span>${dias}</span> dias</div>
+        <div class='bloco'><span>${horas}</span> horas</div>
+        <div class='bloco'><span>${minutos}</span> minutos</div>
+        <div class='bloco'><span>${segundos}</span> segundos</div>`;
+    }
+    setInterval(atualizarContador, 1000);
+
+    // Carrossel
+    let index = 0;
+    function moveSlide(step) {
+      const slides = document.getElementById("slides");
+      const total = slides.children.length;
+      index = (index + step + total) % total;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    // Corações
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = (Math.random()*3 + 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
